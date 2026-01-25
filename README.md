@@ -13,8 +13,24 @@
 |DanceTrack  | 63.5 | 77.8 | 80.1 | 62.7 | 64.7 |
 
 
-
 ## Installation
+
+- Install Python dependencies. We utilize Python 3.8 and PyTorch 1.8.0.
+
+  ```
+  git clone https://github.com/holmescao/TOPICTrack
+  cd TOPICTrack
+  conda create -n TOPICTrack python=3.8
+  conda activate TOPICTrack
+  pip install --upgrade pip
+  pip install torch==1.8.0+cu111 torchvision==0.9.0+cu111 torchaudio==0.8.0 -f https://download.pytorch.org/whl/torch_stable.html
+  cd external/YOLOX/
+  pip install -r requirements.txt && python setup.py develop
+  cd ../deep-person-reid/
+  pip install -r requirements.txt && python setup.py develop
+  cd ../fast_reid/
+  pip install -r docs/requirements.txt
+  ```
 ### Setup with Anaconda
 **Step 1.** Create Conda environment and install pytorch.
 ```shell
