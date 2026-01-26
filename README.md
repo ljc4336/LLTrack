@@ -69,7 +69,7 @@ Here we use [Deep-OC-SORT](https://github.com/GerardMaggiolino/Deep-OC-SORT/) tr
 
 ## Model zoo
 
-We provide some pretrained YOLO-X weights and FastReID weights for TOPICTrack.
+We provide some pretrained YOLO-X weights and FastReID weights for LLTrack.
 
 Please download the required pre-trained weights by yourself and put them into `external/weights`.
 | Dataset         | Model (Re-ID)|                                                                                                                                                                                                                             
@@ -141,35 +141,6 @@ Or
 ```shell
 python3 tools/train.py -f exps/example/mot/yolox_x_dance_train.py -d 1 -b 4 --fp16 -o -c external/weights/yolox_x.pth
 ```
-
-#### Train GMOT-40 test model
-
-You can run the follow command:
-
-```shell
-sh run/gmot_train.sh
-```
-
-Or
-
-```shell
-python3 tools/train.py -f exps/example/mot/yolox_x_gmot_train.py -d 1 -b 4 --fp16 -o -c external/weights/yolox_x.pth
-```
-
-#### Train BEE24 test model
-
-You can run the follow command:
-
-```shell
-sh run/bee_train.sh
-```
-
-Or
-
-```shell
-python3 tools/train.py -f exps/example/mot/yolox_x_BEE24_train.py -d 1 -b 4 --fp16 -o -c external/weights/yolox_x.pth
-```
-
 #### Train custom dataset
 
 First, you need to prepare your dataset in COCO format. You can refer to [MOT-to-COCO](https://github.com/ifzhang/ByteTrack/blob/main/tools/convert_mot17_to_coco.py) or [CrowdHuman-to-COCO](https://github.com/ifzhang/ByteTrack/blob/main/tools/convert_crowdhuman_to_coco.py). Then, you need to create a Exp file for your dataset. You can refer to the [CrowdHuman](https://github.com/ifzhang/ByteTrack/blob/main/exps/example/mot/yolox_x_ch.py) training Exp file. Don't forget to modify get_data_loader() and get_eval_loader in your Exp file. Finally, you can train bytetrack on your dataset by running:
@@ -184,45 +155,6 @@ Here we use [Deep-OC-SORT](https://github.com/GerardMaggiolino/Deep-OC-SORT/) tr
 
 The training process for GMOT-40 and BEE24 is as follows.
 
-#### Train GMOT-40 test model
-
-You can run the follow command:
-
-```shell
-cd ./fast-reid
-sh gmot_train_AGW.sh
-```
-
-Or
-
-```shell
-cd ./fast-reid
-python3 tools/train_net.py --config-file ./configs/gmot/AGW_S50.yml MODEL.DEVICE "cuda:0"
-```
-
-The train results are saved in: `fast-reid/logs/gmot_AGW/model_best.pth`.
-
-Please rename the model `model_best.pth` to `gmot_AGW.pth`, and move it to `external/weights/`.
-
-#### Train BEE24 test model
-
-You can run the follow command:
-
-```shell
-cd ./fast-reid
-sh bee_train_AGW.sh
-```
-
-Or
-
-```shell
-cd ./fast-reid
-python3 tools/train_net.py --config-file ./configs/bee/AGW_S50.yml MODEL.DEVICE "cuda:0"
-```
-
-The train results are saved in: `fast-reid/logs/bee_AGW/model_best.pth`.
-
-Please rename the model `model_best.pth` to `BEE24_AGW.pth`, and move it to `external/weights/`.
 
 ## Evaluation
 
@@ -312,49 +244,3 @@ sh run/dancetrack_test.sh
 
 The results are saved in: `results/trackers/DANCE-val/dance_test_post`.
 
-### GMOT-40
-
-#### Evaluation/Test on GMOT-40 half val
-
-GMOT-40 has only training set and test set without dividing the validation set. Therefore the validation set and test set have the same evaluation script. You can run the follow command:
-
-```shell
-sh run/gmot_test.sh
-```
-
-The results are saved in: `results/trackers/GMOT-val/gmot_test_post`.
-
-Evaluate tracking results:
-
-```shell
-exp=gmot_test dataset=GMOT sh eval_metrics.sh
-```
-
-### BEE24
-
-#### Evaluation/Test on BEE24 half val
-
-BEE24 has only training set and test set without dividing the validation set. Therefore the validation set and test set have the same evaluation script. You can run the follow command:
-
-```shell
-sh run/bee_test.sh
-```
-
-The results are saved in: `results/trackers/BEE24-val/bee_test_post`.
-
-Evaluate tracking results:
-
-```shell
-exp=bee_test dataset=BEE24 sh eval_metrics.sh
-```
-
-## Demo
-
-<p align="center"><img src="figs/bee.gif" width="400"/></p>
-
-```
-# --dataset options: mot17 | mot20 | dance | gmot | BEE24
-python3 demo.py --exp_name bee_test --dataset BEE24 --test_dataset
-```
-
-The generated video will be saved in `videos/`.
