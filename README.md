@@ -18,7 +18,7 @@
 - Install Python dependencies. We utilize Python 3.8 and PyTorch 1.8.0.
 
   ```
-  git clone https://github.com/holmescao/TOPICTrack
+  git clone https://github.com/holmescao/LLTrack
   cd LLTrack
   conda create -n LLTrack python=3.8
   conda activate LLTrack
@@ -36,7 +36,7 @@
 
 ### For detector and tracking
 
-Download [MOT17](https://motchallenge.net/), [MOT20](https://motchallenge.net/), [DanceTrack](https://drive.google.com/drive/folders/1ASZCFpPEfSOJRktR8qQ_ZoT9nZR0hOea), [GMOT-40](https://spritea.github.io/GMOT40/download.html), [BEE24](https://holmescao.github.io/datasets/BEE24) and put them under <TOPICTrack_HOME>/data in the following structure:
+Download [MOT17](https://motchallenge.net/), [MOT20](https://motchallenge.net/), [DanceTrack](https://drive.google.com/drive/folders/1ASZCFpPEfSOJRktR8qQ_ZoT9nZR0hOea),  and put them under <LLTrack_HOME>/data in the following structure:
 
 ```
 data
