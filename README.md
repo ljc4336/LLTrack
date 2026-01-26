@@ -3,14 +3,14 @@
 
 ## Tracking performance
 ### Results on MOT challenge test set
-| Dataset    |  HOTA | IDF1 | MOTA | AssA | DetA | IDs | FPS |
-|------------|-------|------|------|-------|-------|------|------|
-|MOT17       | 63.5 | 77.8 | 80.1 | 62.7 | 64.7 | 1427 | 33.7 |
-|MOT20       | 61.7 | 74.8 | 76.6 | 60.4 | 63.3 | 1103 | 17.9 |
+| Dataset    |  HOTA | IDF1 | MOTA | AssA | DetA | IDs | 
+|------------|-------|------|------|-------|-------|------|
+|MOT17       | 63.5 | 76.8 | 80.4 | 61.7 | 64.8 | 2030 |
+|MOT20       | 62.4 | 76.1 | 74.1 | 63.5| 63.3 | 1157 | 
 ### Results on DanceTrack test set
 | Dataset    |  HOTA | IDF1 | MOTA | AssA | DetA  |
 |------------|-------|------|------|-------|-------|
-|DanceTrack  | 63.5 | 77.8 | 80.1 | 62.7 | 64.7 |
+|DanceTrack  | 59.5 |60.5| 92.4 | 43.17 | 82.5|
 
 
 ## Installation
@@ -19,9 +19,9 @@
 
   ```
   git clone https://github.com/holmescao/TOPICTrack
-  cd TOPICTrack
-  conda create -n TOPICTrack python=3.8
-  conda activate TOPICTrack
+  cd LLTrack
+  conda create -n LLTrack python=3.8
+  conda activate LLTrack
   pip install --upgrade pip
   pip install torch==1.8.0+cu111 torchvision==0.9.0+cu111 torchaudio==0.8.0 -f https://download.pytorch.org/whl/torch_stable.html
   cd external/YOLOX/
@@ -34,8 +34,8 @@
 ### Setup with Anaconda
 **Step 1.** Create Conda environment and install pytorch.
 ```shell
-conda create -n TPTrack python=3.8
-conda activate TPTrack
+conda create -n LLTrack python=3.8
+conda activate LLTrack
 ```
 **Step 2.** Install torch and matched torchvision from https://pytorch.org/get-started/locally
 The code was tested using torch 1.9.1+cu113 and torchvision==0.10.1 
