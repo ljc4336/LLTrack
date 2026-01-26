@@ -31,27 +31,6 @@
   cd ../fast_reid/
   pip install -r docs/requirements.txt
   ```
-### Setup with Anaconda
-**Step 1.** Create Conda environment and install pytorch.
-```shell
-conda create -n LLTrack python=3.8
-conda activate LLTrack
-```
-**Step 2.** Install torch and matched torchvision from https://pytorch.org/get-started/locally
-The code was tested using torch 1.9.1+cu113 and torchvision==0.10.1 
-
-**Step 3.** Install TPTrack.
-```shell
-git clone https://github.com/godHhh/TPTrack.git
-cd TPTrack
-pip3 install -r requirements.txt
-python3 setup.py develop
-```
-**Step 4.** Install [pycocotools](https://github.com/cocodataset/cocoapi).
-```shell
-pip3 install cython; 
-pip3 install 'git+https://github.com/cocodataset/cocoapi.git#subdirectory=PythonAPI'
-```
 ## Model Zoo
 We provide pretrained model weights for TPTrack. 
 
