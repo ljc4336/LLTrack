@@ -31,112 +31,336 @@
   cd ../fast_reid/
   pip install -r docs/requirements.txt
   ```
-## Model Zoo
-We provide pretrained model weights for TPTrack. 
 
-| Name          | Model                                                                                                |
-| --------------- |  ---------------------------------------------------------------------------------------------------- |
-| DanceTrack-test |  [Google Drive](https://drive.google.com/drive/folders/1dmhvc8hbxvMfSujq4lgUA3oYaxmPD8-V?usp=sharing) |
-| MOT17-half-val  |  [Google Drive](https://drive.google.com/drive/folders/1dmhvc8hbxvMfSujq4lgUA3oYaxmPD8-V?usp=sharing) |
-| MOT17-test      |  [Google Drive](https://drive.google.com/drive/folders/1dmhvc8hbxvMfSujq4lgUA3oYaxmPD8-V?usp=sharing) |
-| MOT20-test      |  [Google Drive](https://drive.google.com/drive/folders/1dmhvc8hbxvMfSujq4lgUA3oYaxmPD8-V?usp=sharing) |
-| GlLink          |  [Google Drive](https://drive.google.com/drive/folders/1dmhvc8hbxvMfSujq4lgUA3oYaxmPD8-V?usp=sharing) |
 ## Data preparation
 
-1. Download [MOT17](https://motchallenge.net/), [MOT20](https://motchallenge.net/), [CrowdHuman](https://www.crowdhuman.org/), [Cityperson](https://github.com/Zhongdao/Towards-Realtime-MOT/blob/master/DATASET_ZOO.md), [ETHZ](https://github.com/Zhongdao/Towards-Realtime-MOT/blob/master/DATASET_ZOO.md), [DanceTrack](https://github.com/DanceTrack/DanceTrack) and put them under <TPTrack_HOME>/datasets in the following structure:
-    ```
-    datasets
-    |——————mot
-    |        └——————train
-    |        └——————test
-    └——————crowdhuman
-    |        └——————Crowdhuman_train
-    |        └——————Crowdhuman_val
-    |        └——————annotation_train.odgt
-    |        └——————annotation_val.odgt
-    └——————MOT20
-    |        └——————train
-    |        └——————test
-    └——————Cityscapes
-    |        └——————images
-    |        └——————labels_with_ids
-    └——————ETHZ
-    |        └——————eth01
-    |        └——————...
-    |        └——————eth07
-    └——————dancetrack        
-             └——————train
-             └——————val
-             └——————test
-    ```
+### For detector and tracking
 
-2. Turn the datasets to COCO format and mix different training data:
+Download [MOT17](https://motchallenge.net/), [MOT20](https://motchallenge.net/), [DanceTrack](https://drive.google.com/drive/folders/1ASZCFpPEfSOJRktR8qQ_ZoT9nZR0hOea), [GMOT-40](https://spritea.github.io/GMOT40/download.html), [BEE24](https://holmescao.github.io/datasets/BEE24) and put them under <TOPICTrack_HOME>/data in the following structure:
 
-    ```python
-    # replace "dance" with ethz/mot17/mot20/crowdhuman/cityperson for others
-    python3 tools/convert_dance_to_coco.py 
-    ```
+```
+data
+|-- mot
+|   |-- test
+|   |-- train
+|-- MOT20
+|   |-- test
+|   |-- train
+|-- dancetrack
+|   |-- test
+|   |-- train
+|   |-- val
 
-3. *[Optional]* If you want to training for MOT17/MOT20, follow the following to create mixed training set.
 
-    ```python
-    # build mixed training sets for MOT17 and MOT20 
-    python3 tools/mix_data_{ablation/mot17/mot20}.py
-    ```
 
-## Training
-You can use TPTrack without training by adopting existing detectors. But we borrow the training guidelines from ByteTrack in case you want work on your own detector. 
+Then, you need to turn the datasets to COCO format:
 
-Download the COCO-pretrained YOLOX weight [here](https://github.com/Megvii-BaseDetection/YOLOX/tree/0.1.0) and put it under *\<TPTrack_HOME\>/pretrained*.
+```shell
+cd <LLTrack_HOME>
+python3 tools/convert_mot17_to_coco.py
+python3 tools/convert_mot20_to_coco.py
+python3 tools/convert_dance_to_coco.py
+python3 tools/convert_gmot_to_coco.py
+python3 tools/convert_bee_to_coco.py
+```
 
-* **Train ablation model (MOT17 half train and CrowdHuman)**
+### For Re-ID model
+Here we use [Deep-OC-SORT](https://github.com/GerardMaggiolino/Deep-OC-SORT/) trained Re-ID models on [MOT17](https://drive.google.com/file/d/1MMfyl6H8htvbUBnSp2OtByI_Cofh-cy7/view?usp=drive_link), [MOT20](https://drive.google.com/file/d/1pSzcJTTeHWIE_28-fwqh8cdshmL0FS22/view?usp=drive_link), and [DanceTrack](https://drive.google.com/file/d/1grM0Al3y83TJ8g6nddbFEKx7PpAO0MU8/view?usp=drive_link).
 
-    ```shell
-    python3 tools/train.py -f exps/example/mot/yolox_x_ablation.py -d 1 -b 4 --fp16 -o -c pretrained/yolox_x.pth.tar
-    ```
+## Model zoo
 
-* **Train MOT17 test model (MOT17 train, CrowdHuman, Cityperson and ETHZ)**
+We provide some pretrained YOLO-X weights and FastReID weights for TOPICTrack.
 
-    ```shell
-    python3 tools/train.py -f exps/example/mot/yolox_x_mix_det.py -d 1 -b 4 --fp16 -o -c pretrained/yolox_x.pth.tar
-    ```
+Please download the required pre-trained weights by yourself and put them into `external/weights`. Besides, the password for all the Baidu Cloud links is `topi`.
 
-* **Train MOT20 test model (MOT20 train, CrowdHuman)**
+| Dataset         | HOTA | MOTA | IDF1 | FP     | FN      | Model (Detection)                                                                                                                                                                | Model (Re-ID)                                                                                                                                                          |
+| --------------- | ---- | ---- | ---- | ------ | ------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| MOT17-half-val  | 69.6 | 79.8 | 81.2 | 3,028  | 7,612   | topictrack_ablation.pth.tar [[google](https://drive.google.com/drive/folders/16GETvgDgDBUHVT-rwTzIhCbX8bSA8bxN)] [[baidu:topi](https://pan.baidu.com/s/1-RcDIE85-doGJz50U4pNFg)] | mot17_sbs_S50.pth [[google](https://drive.google.com/drive/folders/16GETvgDgDBUHVT-rwTzIhCbX8bSA8bxN)] [[baidu:topi](https://pan.baidu.com/s/1CLY6Q6qyVHPc3JviPvZjBQ)] |
+| MOT17-test      | 63.9 | 78.8 | 78.7 | 17,000 | 101,100 | topictrack_mot17.pth.tar [[google](https://drive.google.com/drive/folders/16GETvgDgDBUHVT-rwTzIhCbX8bSA8bxN)] [[baidu:topi](https://pan.baidu.com/s/1PNjquCVh-32IJJ283syCCg)]    | mot17_sbs_S50.pth [[google](https://drive.google.com/drive/folders/16GETvgDgDBUHVT-rwTzIhCbX8bSA8bxN)] [[baidu:topi](https://pan.baidu.com/s/1CLY6Q6qyVHPc3JviPvZjBQ)] |
+| MOT20-half-val  | 57.5 | 73.0 | 73.6 | 28,583 | 135,945 | topictrack_mot17.pth.tar [[google](https://drive.google.com/drive/folders/16GETvgDgDBUHVT-rwTzIhCbX8bSA8bxN)] [[baidu:topi](https://pan.baidu.com/s/1PNjquCVh-32IJJ283syCCg)]    | mot20_sbs_S50.pth [[google](https://drive.google.com/drive/folders/16GETvgDgDBUHVT-rwTzIhCbX8bSA8bxN)] [[baidu:topi](https://pan.baidu.com/s/1N40I7Y0v73eWTpG0mBJ1Hw)] |
+| MOT20-test      | 62.6 | 72.4 | 77.6 | 11,000 | 131,100 | topictrack_mot20.pth.tar [[google](https://drive.google.com/drive/folders/16GETvgDgDBUHVT-rwTzIhCbX8bSA8bxN)] [[baidu:topi](https://pan.baidu.com/s/117V_e6b4do9PVr6zcKfzew)]    | mot20_sbs_S50.pth [[google](https://drive.google.com/drive/folders/16GETvgDgDBUHVT-rwTzIhCbX8bSA8bxN)] [[baidu:topi](https://pan.baidu.com/s/1N40I7Y0v73eWTpG0mBJ1Hw)] |
+| DanceTrack-val  | 55.7 | 89.3 | 54.2 | 12,636 | 10,567  | topictrack_dance.pth.tar [[google](https://drive.google.com/drive/folders/16GETvgDgDBUHVT-rwTzIhCbX8bSA8bxN)] [[baidu:topi](https://pan.baidu.com/s/12c7WYTavSz8W0AvSiqjODA)]    | dance_sbs_S50.pth [[google](https://drive.google.com/drive/folders/16GETvgDgDBUHVT-rwTzIhCbX8bSA8bxN)] [[baidu:topi](https://pan.baidu.com/s/1m7hp0LVVNYMq47ks8HqZ5A)] |
+| DanceTrack-test | 58.3 | 90.9 | 56.6 | 5,555  | 19,246  | topictrack_dance.pth.tar [[google](https://drive.google.com/drive/folders/16GETvgDgDBUHVT-rwTzIhCbX8bSA8bxN)] [[baidu:topi](https://pan.baidu.com/s/12c7WYTavSz8W0AvSiqjODA)]    | dance_sbs_S50.pth [[google](https://drive.google.com/drive/folders/16GETvgDgDBUHVT-rwTzIhCbX8bSA8bxN)] [[baidu:topi](https://pan.baidu.com/s/1m7hp0LVVNYMq47ks8HqZ5A)] |
+| GMOT40-test     | 84.2 | 95.8 | 91.5 | 205    | 227     | topictrack_gmot.pth.tar [[google](https://drive.google.com/drive/folders/16GETvgDgDBUHVT-rwTzIhCbX8bSA8bxN)] [[baidu:topi](https://pan.baidu.com/s/1Euv408sH1oqmui4uV1iNFg)]     | gmot_AGW.pth [[google](https://drive.google.com/drive/folders/16GETvgDgDBUHVT-rwTzIhCbX8bSA8bxN)] [[baidu:topi](https://pan.baidu.com/s/13oe82gVvu29RolVx5XO4TQ)]      |
+| BEE24-test      | 46.6 | 66.7 | 59.7 | 29,171 | 25,691  | topictrack_bee.pth.tar [[google](https://drive.google.com/file/d/1idzVDMC-9FHSCUmiHji0CrmrVhoEvFE-/view?usp=sharing)] [[baidu:topi](https://pan.baidu.com/s/1re9rscOXavsRQ4gw8RFieA)]                                                                | bee_AGW.pth [[google](https://drive.google.com/file/d/1OJRRERPh0uOv8sbEhDIofGFScigT1Y-w/view?usp=sharing)] [[baidu:topi](https://pan.baidu.com/s/1lUSPs8J9ehgM9xYYRya7iw)]                                                                 |
 
-    For MOT20, you need to uncomment some code lines to add box clipping: [[1]](https://github.com/ifzhang/ByteTrack/blob/72cd6dd24083c337a9177e484b12bb2b5b3069a6/yolox/data/data_augment),[[2]](https://github.com/ifzhang/ByteTrack/blob/72cd6dd24083c337a9177e484b12bb2b5b3069a6/yolox/data/datasets/mosaicdetection.py#L122),[[3]](https://github.com/ifzhang/ByteTrack/blob/72cd6dd24083c337a9177e484b12bb2b5b3069a6/yolox/data/datasets/mosaicdetection.py#L217) and [[4]](https://github.com/ifzhang/ByteTrack/blob/72cd6dd24083c337a9177e484b12bb2b5b3069a6/yolox/utils/boxes.py#L115). Then run the command:
+- For more YOLO-X weights, please refer to the model zoo of [ByteTrack](https://github.com/ifzhang/ByteTrack).
 
-    ```shell
-    python3 tools/train.py -f exps/example/mot/yolox_x_mix_mot20_ch.py -d 1 -b 4 --fp16 -o -c pretrained/yolox_x.pth.tar
-    ```
+## Training detector
 
-* **Train on DanceTrack train set**
-    ```shell
-    python3 tools/train.py -f exps/example/dancetrack/yolox_x.py -d 1 -b 4 --fp16 -o -c pretrained/yolox_x.pth.tar
-    ```
+You can use TOPICTrack without training by adopting existing detectors. But we borrow the training guidelines from ByteTrack in case you want work on your own detector.
+
+Download the COCO-pretrained YOLOX weight [here](https://github.com/Megvii-BaseDetection/YOLOX/tree/0.1.0) and put it under `external/weights`.
+
+#### Train ablation model MOT17 half train
+
+You can run the follow command:
+
+```shell
+sh run/mot17_half_train.sh
+```
+
+Or
+
+```shell
+python3 tools/train.py -f exps/example/mot/yolox_x_ablation.py -d 1 -b 4 --fp16 -o -c external/weights/yolox_x.pth
+```
+
+#### Train MOT17 test model
+
+You can run the follow command:
+
+```shell
+sh run/mot17_train.sh
+```
+
+Or
+
+```shell
+python3 tools/train.py -f exps/example/mot/yolox_x_mot17_train.py -d 1 -b 4 --fp16 -o -c external/weights/yolox_x.pth
+```
+
+#### Train MOT20 test model
+
+You can run the follow command:
+
+```shell
+sh run/mot20_train.sh
+```
+
+Or
+
+```shell
+python3 tools/train.py -f exps/example/mot/yolox_x_mix_mot20_ch.py -d 1 -b 4 --fp16 -o -c external/weights/yolox_x.pth
+```
+
+#### Train DanceTrack test model
+
+You can run the follow command:
+
+```shell
+sh run/dancetrack_train.sh
+```
+
+Or
+
+```shell
+python3 tools/train.py -f exps/example/mot/yolox_x_dance_train.py -d 1 -b 4 --fp16 -o -c external/weights/yolox_x.pth
+```
+
+#### Train GMOT-40 test model
+
+You can run the follow command:
+
+```shell
+sh run/gmot_train.sh
+```
+
+Or
+
+```shell
+python3 tools/train.py -f exps/example/mot/yolox_x_gmot_train.py -d 1 -b 4 --fp16 -o -c external/weights/yolox_x.pth
+```
+
+#### Train BEE24 test model
+
+You can run the follow command:
+
+```shell
+sh run/bee_train.sh
+```
+
+Or
+
+```shell
+python3 tools/train.py -f exps/example/mot/yolox_x_BEE24_train.py -d 1 -b 4 --fp16 -o -c external/weights/yolox_x.pth
+```
+
+#### Train custom dataset
+
+First, you need to prepare your dataset in COCO format. You can refer to [MOT-to-COCO](https://github.com/ifzhang/ByteTrack/blob/main/tools/convert_mot17_to_coco.py) or [CrowdHuman-to-COCO](https://github.com/ifzhang/ByteTrack/blob/main/tools/convert_crowdhuman_to_coco.py). Then, you need to create a Exp file for your dataset. You can refer to the [CrowdHuman](https://github.com/ifzhang/ByteTrack/blob/main/exps/example/mot/yolox_x_ch.py) training Exp file. Don't forget to modify get_data_loader() and get_eval_loader in your Exp file. Finally, you can train bytetrack on your dataset by running:
+
+```shell
+python3 tools/train.py -f exps/example/mot/your_exp_file.py -d 8 -b 48 --fp16 -o -c pretrained/yolox_x.pth
+```
+
+## Training Re-ID model
+
+Here we use [Deep-OC-SORT](https://github.com/GerardMaggiolino/Deep-OC-SORT/) trained Re-ID models on [MOT17](https://drive.google.com/file/d/1MMfyl6H8htvbUBnSp2OtByI_Cofh-cy7/view?usp=drive_link), [MOT20](https://drive.google.com/file/d/1pSzcJTTeHWIE_28-fwqh8cdshmL0FS22/view?usp=drive_link), and [DanceTrack](https://drive.google.com/file/d/1grM0Al3y83TJ8g6nddbFEKx7PpAO0MU8/view?usp=drive_link), download the weights and put them in `external/weights`.
+
+The training process for GMOT-40 and BEE24 is as follows.
+
+#### Train GMOT-40 test model
+
+You can run the follow command:
+
+```shell
+cd ./fast-reid
+sh gmot_train_AGW.sh
+```
+
+Or
+
+```shell
+cd ./fast-reid
+python3 tools/train_net.py --config-file ./configs/gmot/AGW_S50.yml MODEL.DEVICE "cuda:0"
+```
+
+The train results are saved in: `fast-reid/logs/gmot_AGW/model_best.pth`.
+
+Please rename the model `model_best.pth` to `gmot_AGW.pth`, and move it to `external/weights/`.
+
+#### Train BEE24 test model
+
+You can run the follow command:
+
+```shell
+cd ./fast-reid
+sh bee_train_AGW.sh
+```
+
+Or
+
+```shell
+cd ./fast-reid
+python3 tools/train_net.py --config-file ./configs/bee/AGW_S50.yml MODEL.DEVICE "cuda:0"
+```
+
+The train results are saved in: `fast-reid/logs/bee_AGW/model_best.pth`.
+
+Please rename the model `model_best.pth` to `BEE24_AGW.pth`, and move it to `external/weights/`.
 
 ## Evaluation
 
-* **on DanceTrack Test set**
-    ```shell
-    python tools/track.py -f exps/example/mot/yolox_dancetrack_test.py -c pretrained/tptrack_dance_model.pth.tar -b 1 -d 1 --fp16 --fuse --test --ECC --NSA --GPRI --GlLink
-    ```
-    Submit the outputs to [the DanceTrack evaluation site](https://competitions.codalab.org/competitions/35786). This gives HOTA = 56.8.
+Please download the pre-trained model mentioned in the Model zoo chapter and put it in `external/weights` before conduct the following steps.
 
-* **on MOT17 half val**
-    ```shell
-    python3 tools/track.py -f exps/example/mot/yolox_x_ablation.py -c pretrained/tptrack_ablation.pth.tar -b 1 -d 1 --fp16 --fuse --ECC --NSA --GPRI --GlLink
-    ```
-    We follow the [TrackEval protocol](https://github.com/DanceTrack/DanceTrack/tree/main/TrackEval) for evaluation on the self-splitted validation set. This gives you HOTA = 69.5.
+### MOT17
 
-* **on MOT17/MOT20 Test set**
-    ```shell
-    # MOT17
-    python3 tools/track.py -f exps/example/mot/yolox_x_mix_det.py -c pretrained/tptrack_x_mot17.pth.tar -b 1 -d 1 --fp16 --fuse --ECC --NSA --GPRI --GlLink
+#### Evaluation on MOT17 half val
 
-    # MOT20
-    python3 tools/track.py -f exps/example/mot/yolox_x_mix_mot20_ch.py -c pretrained/tptrack_x_mot20.tar -b 1 -d 1 --fp16 --fuse --track_thresh 0.4 --ECC --NSA --GPRI --GlLink
-    ```
-    Submit the zipped output files to [MOTChallenge](https://motchallenge.net/) system. This gives you HOTA = 63.5 on MOT17 and HOTA = 61.7 on MOT20.
+You can run the follow command:
 
-## Acknowledgement 
-The codebase is built upon [YOLOX](https://github.com/Megvii-BaseDetection/YOLOX) and [ByteTrack](https://github.com/ifzhang/ByteTrack). Thanks for their excellent work!
+```shell
+sh run/mot17_val.sh
+```
+
+The results are saved in: `results/trackers/MOT17-val/mot17_val_post`.
+
+Evaluate tracking results:
+
+```shell
+exp=mot17_val dataset=MOT17 sh eval_metrics.sh
+```
+
+#### Test on MOT17
+
+You can run the follow command:
+
+```shell
+sh run/mot17_test.sh
+```
+
+The results are saved in: `results/trackers/MOT17-val/mot17_test_post`.
+
+### MOT20
+
+#### Evaluation on MOT20 half val
+
+You can run the follow command:
+
+```shell
+sh run/mot20_val.sh
+```
+
+The results are saved in: `results/trackers/MOT20-val/mot20_val_post`.
+
+Evaluate tracking results:
+
+```shell
+exp=mot20_val dataset=MOT20 sh eval_metrics.sh
+```
+
+#### Test on MOT20
+
+You can run the follow command:
+
+```shell
+sh run/mot20_test.sh
+```
+
+The results are saved in: `results/trackers/MOT20-val/mot20_test_post`.
+
+### DanceTrack
+
+#### Evaluation on DanceTrack half val
+
+You can run the follow command:
+
+```shell
+sh run/dancetrack_val.sh
+```
+
+The results are saved in: `results/trackers/DANCE-val/dance_val_post`.
+
+Evaluate tracking results:
+
+```shell
+exp=dance_val dataset=DANCE sh eval_metrics.sh
+```
+
+#### Test on DanceTrack
+
+You can run the follow command:
+
+```shell
+sh run/dancetrack_test.sh
+```
+
+The results are saved in: `results/trackers/DANCE-val/dance_test_post`.
+
+### GMOT-40
+
+#### Evaluation/Test on GMOT-40 half val
+
+GMOT-40 has only training set and test set without dividing the validation set. Therefore the validation set and test set have the same evaluation script. You can run the follow command:
+
+```shell
+sh run/gmot_test.sh
+```
+
+The results are saved in: `results/trackers/GMOT-val/gmot_test_post`.
+
+Evaluate tracking results:
+
+```shell
+exp=gmot_test dataset=GMOT sh eval_metrics.sh
+```
+
+### BEE24
+
+#### Evaluation/Test on BEE24 half val
+
+BEE24 has only training set and test set without dividing the validation set. Therefore the validation set and test set have the same evaluation script. You can run the follow command:
+
+```shell
+sh run/bee_test.sh
+```
+
+The results are saved in: `results/trackers/BEE24-val/bee_test_post`.
+
+Evaluate tracking results:
+
+```shell
+exp=bee_test dataset=BEE24 sh eval_metrics.sh
+```
+
+## Demo
+
+<p align="center"><img src="figs/bee.gif" width="400"/></p>
+
+```
+# --dataset options: mot17 | mot20 | dance | gmot | BEE24
+python3 demo.py --exp_name bee_test --dataset BEE24 --test_dataset
+```
+
+The generated video will be saved in `videos/`.
