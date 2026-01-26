@@ -71,24 +71,18 @@ Here we use [Deep-OC-SORT](https://github.com/GerardMaggiolino/Deep-OC-SORT/) tr
 
 We provide some pretrained YOLO-X weights and FastReID weights for TOPICTrack.
 
-Please download the required pre-trained weights by yourself and put them into `external/weights`. Besides, the password for all the Baidu Cloud links is `topi`.
-
-| Dataset         | HOTA | MOTA | IDF1 | FP     | FN      | Model (Detection)                                                                                                                                                                | Model (Re-ID)                                                                                                                                                          |
-| --------------- | ---- | ---- | ---- | ------ | ------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| MOT17-half-val  | 69.6 | 79.8 | 81.2 | 3,028  | 7,612   | topictrack_ablation.pth.tar [[google](https://drive.google.com/drive/folders/16GETvgDgDBUHVT-rwTzIhCbX8bSA8bxN)] [[baidu:topi](https://pan.baidu.com/s/1-RcDIE85-doGJz50U4pNFg)] | mot17_sbs_S50.pth [[google](https://drive.google.com/drive/folders/16GETvgDgDBUHVT-rwTzIhCbX8bSA8bxN)] [[baidu:topi](https://pan.baidu.com/s/1CLY6Q6qyVHPc3JviPvZjBQ)] |
-| MOT17-test      | 63.9 | 78.8 | 78.7 | 17,000 | 101,100 | topictrack_mot17.pth.tar [[google](https://drive.google.com/drive/folders/16GETvgDgDBUHVT-rwTzIhCbX8bSA8bxN)] [[baidu:topi](https://pan.baidu.com/s/1PNjquCVh-32IJJ283syCCg)]    | mot17_sbs_S50.pth [[google](https://drive.google.com/drive/folders/16GETvgDgDBUHVT-rwTzIhCbX8bSA8bxN)] [[baidu:topi](https://pan.baidu.com/s/1CLY6Q6qyVHPc3JviPvZjBQ)] |
-| MOT20-half-val  | 57.5 | 73.0 | 73.6 | 28,583 | 135,945 | topictrack_mot17.pth.tar [[google](https://drive.google.com/drive/folders/16GETvgDgDBUHVT-rwTzIhCbX8bSA8bxN)] [[baidu:topi](https://pan.baidu.com/s/1PNjquCVh-32IJJ283syCCg)]    | mot20_sbs_S50.pth [[google](https://drive.google.com/drive/folders/16GETvgDgDBUHVT-rwTzIhCbX8bSA8bxN)] [[baidu:topi](https://pan.baidu.com/s/1N40I7Y0v73eWTpG0mBJ1Hw)] |
-| MOT20-test      | 62.6 | 72.4 | 77.6 | 11,000 | 131,100 | topictrack_mot20.pth.tar [[google](https://drive.google.com/drive/folders/16GETvgDgDBUHVT-rwTzIhCbX8bSA8bxN)] [[baidu:topi](https://pan.baidu.com/s/117V_e6b4do9PVr6zcKfzew)]    | mot20_sbs_S50.pth [[google](https://drive.google.com/drive/folders/16GETvgDgDBUHVT-rwTzIhCbX8bSA8bxN)] [[baidu:topi](https://pan.baidu.com/s/1N40I7Y0v73eWTpG0mBJ1Hw)] |
-| DanceTrack-val  | 55.7 | 89.3 | 54.2 | 12,636 | 10,567  | topictrack_dance.pth.tar [[google](https://drive.google.com/drive/folders/16GETvgDgDBUHVT-rwTzIhCbX8bSA8bxN)] [[baidu:topi](https://pan.baidu.com/s/12c7WYTavSz8W0AvSiqjODA)]    | dance_sbs_S50.pth [[google](https://drive.google.com/drive/folders/16GETvgDgDBUHVT-rwTzIhCbX8bSA8bxN)] [[baidu:topi](https://pan.baidu.com/s/1m7hp0LVVNYMq47ks8HqZ5A)] |
-| DanceTrack-test | 58.3 | 90.9 | 56.6 | 5,555  | 19,246  | topictrack_dance.pth.tar [[google](https://drive.google.com/drive/folders/16GETvgDgDBUHVT-rwTzIhCbX8bSA8bxN)] [[baidu:topi](https://pan.baidu.com/s/12c7WYTavSz8W0AvSiqjODA)]    | dance_sbs_S50.pth [[google](https://drive.google.com/drive/folders/16GETvgDgDBUHVT-rwTzIhCbX8bSA8bxN)] [[baidu:topi](https://pan.baidu.com/s/1m7hp0LVVNYMq47ks8HqZ5A)] |
-| GMOT40-test     | 84.2 | 95.8 | 91.5 | 205    | 227     | topictrack_gmot.pth.tar [[google](https://drive.google.com/drive/folders/16GETvgDgDBUHVT-rwTzIhCbX8bSA8bxN)] [[baidu:topi](https://pan.baidu.com/s/1Euv408sH1oqmui4uV1iNFg)]     | gmot_AGW.pth [[google](https://drive.google.com/drive/folders/16GETvgDgDBUHVT-rwTzIhCbX8bSA8bxN)] [[baidu:topi](https://pan.baidu.com/s/13oe82gVvu29RolVx5XO4TQ)]      |
-| BEE24-test      | 46.6 | 66.7 | 59.7 | 29,171 | 25,691  | topictrack_bee.pth.tar [[google](https://drive.google.com/file/d/1idzVDMC-9FHSCUmiHji0CrmrVhoEvFE-/view?usp=sharing)] [[baidu:topi](https://pan.baidu.com/s/1re9rscOXavsRQ4gw8RFieA)]                                                                | bee_AGW.pth [[google](https://drive.google.com/file/d/1OJRRERPh0uOv8sbEhDIofGFScigT1Y-w/view?usp=sharing)] [[baidu:topi](https://pan.baidu.com/s/1lUSPs8J9ehgM9xYYRya7iw)]                                                                 |
+Please download the required pre-trained weights by yourself and put them into `external/weights`.
+| Dataset         | Model (Re-ID)|                                                                                                                                                                                                                             
+| --------------- |---------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| MOT17-test      |  mot17_sbs_S50.pth [[google](https://drive.google.com/drive/folders/16GETvgDgDBUHVT-rwTzIhCbX8bSA8bxN)] [[baidu:topi](https://pan.baidu.com/s/1CLY6Q6qyVHPc3JviPvZjBQ)] |
+| MOT20-test      | mot20_sbs_S50.pth [[google](https://drive.google.com/drive/folders/16GETvgDgDBUHVT-rwTzIhCbX8bSA8bxN)] [[baidu:topi](https://pan.baidu.com/s/1N40I7Y0v73eWTpG0mBJ1Hw)] |
+| DanceTrack-test | dance_sbs_S50.pth [[google](https://drive.google.com/drive/folders/16GETvgDgDBUHVT-rwTzIhCbX8bSA8bxN)] [[baidu:topi](https://pan.baidu.com/s/1m7hp0LVVNYMq47ks8HqZ5A)] |
 
 - For more YOLO-X weights, please refer to the model zoo of [ByteTrack](https://github.com/ifzhang/ByteTrack).
 
 ## Training detector
 
-You can use TOPICTrack without training by adopting existing detectors. But we borrow the training guidelines from ByteTrack in case you want work on your own detector.
+You can use LLTrack without training by adopting existing detectors. But we borrow the training guidelines from ByteTrack in case you want work on your own detector.
 
 Download the COCO-pretrained YOLOX weight [here](https://github.com/Megvii-BaseDetection/YOLOX/tree/0.1.0) and put it under `external/weights`.
 
